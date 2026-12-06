@@ -4,7 +4,7 @@
 export const brand = {
   name: 'Meomni',
   title: 'Meomni Help',
-  description: 'How to use Meomni: Smartmarks, tasks, calendar, chat and your new tab.',
+  description: 'How to use Meomni in Chrome, on your phone and on your Mac: Smartmarks, tasks, calendar, chat and your new tab.',
   // Public address of the site. `base` must match the path Cloudflare routes
   // here and has no trailing slash (Next.js basePath).
   origin: 'https://meomni.com',

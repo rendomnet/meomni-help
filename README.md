@@ -25,7 +25,13 @@ Meomni's help lives online instead of inside the extension. An article changes w
 ## The Site
 
 - Home (`meomni.com/help`): what Meomni is in one line, and the topics.
-- One article per feature, grouped in the sidebar by area (Smartmarks, Tasks, Calendar, Chat, Listen, New tab, …). The first release has the Smartmarks article (`articles/smartmarks.md`, written from the Kraken spec `smartmarks-add-from-page.md`); others follow as their screens ship.
+- One article per feature, grouped in the sidebar by area. The first release has the Smartmarks article (`articles/smartmarks.mdx`, written from the Kraken spec `smartmarks-add-from-page.md`).
+- Articles agreed 2026-12-06, published as first drafts the same day, written from the Meomni app in the Kraken monorepo (`apps/meomni`, its `docs/tasks/` specs); each file starts with a draft note until it is checked against the released extension. The help covers the Chrome extension for now; Meomni also has phone and Mac apps.
+  - Get started: `getting-started`, `accounts` (sign-in, connecting task and calendar services).
+  - New tab: `home` (the new tab; Modern, Classic, Speed Dial and Minimal layouts; presets), `widgets` (one page, a section per widget), `wallpaper` (one page: Solid, Image, Animated, weather effects).
+  - Organize: `omnisearch`, `tasks`, `calendar`, `smartmarks`.
+  - Later, as their screens ship: chat, listen, news, notes, focus, assistant, tools, settings, privacy, shortcuts, troubleshooting.
+- Headings use the words the extension shows on screen, so a reader can match the article to the screen.
 - Search over every article from the top of every page.
 
 Not in scope yet: a Meomni home page at `meomni.com`, the web editor, translations, the shared Kraken help theme.
@@ -40,7 +46,7 @@ pnpm preview        # serve the build as Cloudflare will, at http://localhost:87
 pnpm run deploy     # build and deploy by hand, only if Cloudflare's build is down (needs `wrangler login`)
 ```
 
-1. **Write.** An article is an `.mdx` file in `articles/`. Its file name is its address: `articles/smartmarks.mdx` is `meomni.com/help/smartmarks`. Start it with `title` and a one-line `description` between `---` lines (see an existing article); `##` headings make the outline on the right. Components such as `<Callout>`, `<Cards>` and `<Card>` work as written. Images go in `public/`.
+1. **Write.** An article is an `.mdx` file in `articles/`. Its file name is its address: `articles/smartmarks.mdx` is `meomni.com/help/smartmarks`. Start it with `title` and a one-line `description` and an `icon` (a [Lucide](https://lucide.dev/icons) name, such as `Bookmark`, shown beside it in the sidebar) between `---` lines (see an existing article); `##` headings make the outline on the right. Components such as `<Callout>`, `<Cards>` and `<Card>` work as written. Images go in `public/`.
 2. **List it.** A new article needs its file name in `articles/meta.json` (where `---Name---` starts a sidebar group), or it is reachable only by its address.
 3. **Never rename or move a published article.** The extension links to it. If one must move, keep a redirect from its old address.
 4. **Publish.** Commit and push to `main`. Cloudflare builds and deploys in about a minute. A failed build changes nothing: the last good version stays live.

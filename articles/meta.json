@@ -1,4 +1,17 @@
 {
   "title": "Help",
-  "pages": ["---Smartmarks---", "smartmarks"]
+  "pages": [
+    "---Get started---",
+    "getting-started",
+    "accounts",
+    "---New tab---",
+    "home",
+    "widgets",
+    "wallpaper",
+    "---Organize---",
+    "omnisearch",
+    "tasks",
+    "calendar",
+    "smartmarks"
+  ]
 }
