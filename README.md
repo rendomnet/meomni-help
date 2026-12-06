@@ -2,7 +2,7 @@
 
 The source of Meomni's online help at `meomni.com/help`: Markdown articles and the VitePress site that publishes them. User help only; developer documentation stays with the code it describes.
 
-Status: Deployed 2026-12-06 to the `meomni-help` Worker with the `meomni.com/help*` route. Not yet reachable: the existing `meomni.com` redirect runs first and needs a `/help` exception (owner). Builds on push are not connected yet (owner).
+Status: Live at `meomni.com/help` since 2026-12-06 (Worker `meomni-help`, route `meomni.com/help*`). Builds on push are not connected yet (owner): until then, publish with `pnpm run deploy`.
 
 Repository: [rendomnet/meomni-help](https://github.com/rendomnet/meomni-help) (public).
 
@@ -53,10 +53,13 @@ Done from the command line (`gh`, `wrangler`), 2026-12-06:
 - GitHub repository `rendomnet/meomni-help` created and `main` pushed.
 - Worker `meomni-help` deployed with `wrangler deploy`, route `meomni.com/help*` on the `meomni.com` zone.
 
-Left for the owner, in the Cloudflare dashboard (the CLI's token cannot do these):
+Done by the owner in the Cloudflare dashboard, 2026-12-06:
 
-1. **Let `/help` through the redirect.** `meomni.com` still answers every address, `/help` included, with a 301 to `rendom.net/meomni`. It comes from a Redirect Rule or Page Rule, which Cloudflare runs before Workers. In the `meomni.com` zone › Rules, find it and exclude `/help`. For a Redirect Rule, edit its expression to `(http.host eq "meomni.com" and not starts_with(http.request.uri.path, "/help"))`. A Page Rule (`meomni.com/*`) cannot exclude a path: replace it with that Redirect Rule (301 to `https://rendom.net/meomni`) and delete the Page Rule.
-2. **Build on every push.** Workers & Pages › `meomni-help` › Settings › Build › Connect, and pick `rendomnet/meomni-help`, branch `main`. Build command `pnpm build`, deploy command `npx wrangler deploy`. Cloudflare's builder must run pnpm 12 (`packageManager` in `package.json`); if the first build fails on pnpm, that is why.
+- **`/help` let through the redirect.** Cloudflare runs Redirect Rules before Workers, so both Single Redirects in the `meomni.com` zone (one named "To rendom.net") use `(http.host eq "meomni.com" and not starts_with(http.request.uri.path, "/help"))`, static 301 to `https://rendom.net/meomni`. A new redirect rule on this zone needs the same exception, or it takes the help site down. To see which rule catches an address: Account home › Trace.
+
+Left for the owner, in the Cloudflare dashboard (the CLI's token cannot do it):
+
+- **Build on every push.** Workers & Pages › `meomni-help` › Settings › Build › Connect, and pick `rendomnet/meomni-help`, branch `main`. Build command `pnpm build`, deploy command `npx wrangler deploy`. Cloudflare's builder must run pnpm 12 (`packageManager` in `package.json`); if the first build fails on pnpm, that is why.
 
 ## Checklist
 
@@ -66,7 +69,7 @@ Left for the owner, in the Cloudflare dashboard (the CLI's token cannot do these
 - [x] VitePress site with `srcDir: 'articles'`, `base: '/help/'`, Meomni brand settings in one file, built-in search, and a section in this README on writing and publishing an article.
 - [x] Home and the Smartmarks article.
 - [x] Cloudflare route `meomni.com/help*` to the Worker.
-- [ ] Owner excludes `/help` from the `meomni.com` redirect, so the route is reached; the rest of `meomni.com` keeps redirecting.
+- [x] Owner excludes `/help` from the `meomni.com` redirect rules; the rest of `meomni.com` keeps redirecting.
 
 ## Verification
 
@@ -74,3 +77,5 @@ Left for the owner, in the Cloudflare dashboard (the CLI's token cannot do these
 - `meomni.com/help/smartmarks` serves complete HTML, readable with JavaScript off.
 - Search finds the Smartmarks article.
 - `meomni.com` itself still redirects to `rendom.net/meomni`.
+
+All four checked live 2026-12-06: `/help/` and `/help/smartmarks` 200 with the article's text in the HTML, an unknown article 404, the sitemap lists both pages, search for "preferred folders" finds the Smartmarks article, `/` and other addresses 301 to `rendom.net/meomni`.
