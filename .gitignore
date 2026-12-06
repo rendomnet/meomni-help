@@ -1,5 +1,9 @@
 node_modules/
 dist/
-.vitepress/cache/
+out/
+.next/
+.source/
+next-env.d.ts
+*.tsbuildinfo
 .wrangler/
 .DS_Store
