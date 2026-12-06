@@ -2,7 +2,7 @@
 
 The source of Meomni's online help at `meomni.com/help`: Markdown articles and the VitePress site that publishes them. User help only; developer documentation stays with the code it describes.
 
-Status: Live at `meomni.com/help` since 2026-12-06 (Worker `meomni-help`, route `meomni.com/help*`). Builds on push are not connected yet (owner): until then, publish with `pnpm run deploy`.
+Status: Live at `meomni.com/help` since 2026-12-06 (Worker `meomni-help`, route `meomni.com/help*`). Every push to `main` is built and deployed by Cloudflare (connected 2026-12-06).
 
 Repository: [rendomnet/meomni-help](https://github.com/rendomnet/meomni-help) (public).
 
@@ -36,13 +36,13 @@ Not in scope yet: a Meomni home page at `meomni.com`, the web editor, translatio
 pnpm install        # once
 pnpm dev            # live preview at http://localhost:5173/help/
 pnpm build          # production build into dist/help/, fails on a dead link
-pnpm run deploy     # build and deploy by hand (needs `wrangler login`)
+pnpm run deploy     # build and deploy by hand, only if Cloudflare's build is down (needs `wrangler login`)
 ```
 
 1. **Write.** An article is a Markdown file in `articles/`. Its file name is its address: `articles/smartmarks.md` is `meomni.com/help/smartmarks`. Start it with one `# Title`; `##` headings make the outline on the right. Images go in `articles/public/` and are written `/name.png`.
 2. **List it.** A new article needs a line in the sidebar in `.vitepress/brand.ts`, or it is reachable only by its address.
 3. **Never rename or move a published article.** The extension links to it. If one must move, keep a redirect from its old address.
-4. **Publish.** Commit and push to `main`. Cloudflare builds and deploys in about a minute. A failed build changes nothing: the last good version stays live. Until builds on push are connected (Publishing Setup, step 2), also run `pnpm run deploy`.
+4. **Publish.** Commit and push to `main`. Cloudflare builds and deploys in about a minute. A failed build changes nothing: the last good version stays live.
 
 Files: `articles/` holds the articles and the home page (`index.md`); `.vitepress/brand.ts` holds everything Meomni-specific (name, logo, colours, address, sidebar); `.vitepress/config.mts` and `.vitepress/theme/` are product-neutral; `wrangler.jsonc` is the Cloudflare Worker: it serves `dist/` and holds the `meomni.com/help*` route, so the route is deployed with the site. The `workers.dev` address is off, so the site has one address.
 
@@ -57,15 +57,13 @@ Done by the owner in the Cloudflare dashboard, 2026-12-06:
 
 - **`/help` let through the redirect.** Cloudflare runs Redirect Rules before Workers, so both Single Redirects in the `meomni.com` zone (one named "To rendom.net") use `(http.host eq "meomni.com" and not starts_with(http.request.uri.path, "/help"))`, static 301 to `https://rendom.net/meomni`. A new redirect rule on this zone needs the same exception, or it takes the help site down. To see which rule catches an address: Account home › Trace.
 
-Left for the owner, in the Cloudflare dashboard (the CLI's token cannot do it):
-
-- **Build on every push.** Workers & Pages › `meomni-help` › Settings › Build › Connect, and pick `rendomnet/meomni-help`, branch `main`. Build command `pnpm build`, deploy command `npx wrangler deploy`. Cloudflare's builder must run pnpm 12 (`packageManager` in `package.json`); if the first build fails on pnpm, that is why.
+- **Builds on every push.** Workers & Pages › `meomni-help` › Settings › Build is connected to `rendomnet/meomni-help`, production branch `main`. Build command `pnpm run build`, deploy command `npx wrangler deploy`. The builder runs the pnpm version in `package.json` (`packageManager`). A failed build shows in that Worker's Deployments tab and leaves the live site as it was.
 
 ## Checklist
 
 - [x] GitHub repository `rendomnet/meomni-help` (public), pushed.
 - [x] Worker `meomni-help` deployed.
-- [ ] Owner connects the repository to the Worker for builds on push.
+- [x] Owner connects the repository to the Worker for builds on push.
 - [x] VitePress site with `srcDir: 'articles'`, `base: '/help/'`, Meomni brand settings in one file, built-in search, and a section in this README on writing and publishing an article.
 - [x] Home and the Smartmarks article.
 - [x] Cloudflare route `meomni.com/help*` to the Worker.
