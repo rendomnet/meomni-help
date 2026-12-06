@@ -4,10 +4,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "meomni-help",
   "compatibility_date": "2026-12-01",
+  // One address for the site: meomni.com/help, not a second workers.dev copy.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
-  // The meomni.com/help* route is added by the owner, see README "Publishing".
+  },
+  // Only /help addresses come here; the rest of meomni.com keeps its redirect.
+  "routes": [{ "pattern": "meomni.com/help*", "zone_name": "meomni.com" }]
 }
