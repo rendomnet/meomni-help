@@ -66,7 +66,7 @@ Done by the owner in the Cloudflare dashboard, 2026-12-06:
 - [x] Worker `meomni-help` deployed.
 - [x] Owner connects the repository to the Worker for builds on push.
 - [x] VitePress site with `srcDir: 'articles'`, `base: '/help/'`, Meomni brand settings in one file, built-in search, and a section in this README on writing and publishing an article.
-- [ ] Fumadocs site with shadcn's default look replaces it (branch `fumadocs`; checked locally 2026-12-06, not yet merged or live).
+- [x] Fumadocs site with shadcn's default look replaces it (live 2026-12-06: addresses, 404, search index and sitemap checked on `meomni.com/help`).
 - [x] Home and the Smartmarks article.
 - [x] Cloudflare route `meomni.com/help*` to the Worker.
 - [x] Owner excludes `/help` from the `meomni.com` redirect rules; the rest of `meomni.com` keeps redirecting.
