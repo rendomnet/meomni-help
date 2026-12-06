@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves the built help site as static assets.
+// Files are built into dist/help/, so /help/smartmarks serves dist/help/smartmarks.html.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meomni-help",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // The meomni.com/help* route is added by the owner, see README "Publishing".
+}

@@ -1,0 +1,5 @@
+/* Product-neutral tweaks to VitePress's theme. Brand colours come from brand.ts. */
+.VPHero .image-src {
+  max-width: 160px;
+  max-height: 160px;
+}

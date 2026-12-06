@@ -1,0 +1,17 @@
+{
+  "name": "meomni-documentation",
+  "private": true,
+  "type": "module",
+  "description": "Meomni's online help at meomni.com/help",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "deploy": "vitepress build && wrangler deploy"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "wrangler": "^4.171.0"
+  },
+  "packageManager": "pnpm@12.3.4"
+}
