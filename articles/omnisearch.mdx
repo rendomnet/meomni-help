@@ -1,46 +1,74 @@
 ---
 title: Omnisearch
-description: "One search for your tabs, Smartmarks, bookmarks, tasks, events and history."
+description: "One search for your tabs, Smartmarks, bookmarks, tasks, events, history and downloads, with actions and quick answers."
 icon: Search
 ---
 
-{/* Draft, 2026-12-06: written from apps/meomni in the Kraken monorepo. */}
-
-Omnisearch is one search box for everything in your browser and in Meomni. Type a few letters and press Enter: it switches to a tab, opens a Smartmark, finds a task, runs an action or searches the web.
+Omnisearch is one search box for everything in your browser and in Meomni. Type a few letters and press Enter: it switches to a tab, opens a Smartmark, finds a task, runs an action, answers a sum or searches the web.
 
 ## Open Omnisearch
 
-- **Anywhere in Chrome**: press **Alt+K**. A small Meomni window opens with the search ready, even on Chrome's own pages.
-- **In the side panel**: click the search field at the top, or press **⌘K** on a Mac, **Ctrl+K** on Windows.
-- **On the new tab**: the search box at the top.
+<Screenshot name="omnisearch-window" alt="Omnisearch on the new tab, with results for “design”" />
+
+| Where | How |
+| --- | --- |
+| Anywhere in Chrome | Press **Alt+K**. A small Meomni window opens with the search ready, even on Chrome's own pages. |
+| In the side panel | Click the search field at the top, or press **⌘K** on a Mac, **Ctrl+K** on Windows. |
+| On the new tab | Click the search box at the top. |
 
 Before you type, it shows your open tabs, what you opened recently and a few suggestions.
 
 ## What it finds
 
-Open tabs, Smartmarks and bookmarks, tasks, events, history and downloads. The best match comes first, so Enter usually does the right thing. A page that is both open and bookmarked shows once, as the tab, and opening it switches to that tab instead of opening it again.
+- **Open tabs**: opening one switches to it, in whichever window it is, instead of opening it twice.
+- **Smartmarks and bookmarks**, including bookmark folders.
+- **Tasks** and **calendar events**.
+- **History** and **downloads**.
+- **Meomni's apps and actions**.
 
-Results you open often move up over time.
+The best match comes first as the **top hit**, so Enter almost always does what you meant. Results you open often move up over time.
 
-## Actions and quick answers
+Choose which of these Omnisearch looks in under **Settings › Search › Search in**.
 
-- **Actions**: type what you want, such as "task buy milk" to add a task, or "settings".
-- **Quick answers**: sums and unit conversions show the answer at the top; Enter copies it.
-- **Search a site**: type Google, YouTube, Wikipedia, GitHub or Amazon and press **Tab**, then type your search.
-- The last row always searches the web with your browser's search engine.
+## Actions
+
+Type what you want to do:
+
+- **"task buy milk"** adds the task *buy milk*.
+- **"settings"**, **"radio"** or **"focus"** opens or starts it.
+- **"calc"**, **"qr"**, **"emoji"** or **"password"** opens that [tool](/tools).
+- Add the page you are on to Smartmarks, or copy its link.
+
+## Quick answers
+
+Type a sum such as `24*7` or a conversion such as `5 km in mi`. The answer shows as the top hit; press **Enter** to copy it.
+
+<Screenshot name="omnisearch-answer" panel alt="Omnisearch converting 5 km to miles, with a Copy button" />
+
+## Search one site
+
+Type **Google**, **YouTube**, **Wikipedia**, **GitHub** or **Amazon** and press **Tab**. The site shows as a chip in the box; type your search and press Enter. **Backspace** removes the chip.
+
+The last row always searches the web with your browser's search engine.
 
 ## Ask Meomni
 
-Start with **@**, or choose **Ask Meomni** at the bottom of the results, to send what you typed to Chat.
+Start with **@** to turn what you type into a question for Meomni, or choose **Ask Meomni** at the bottom of the results. Chat opens with your question. Turn the Ask Meomni row off in **Settings › Search**.
 
-## Keyboard shortcuts
+## Keyboard
 
 | Key | Does |
 | --- | --- |
 | ↑ ↓ | Move through results |
 | Enter | Open or run |
-| ⌘/Ctrl+Enter | Open in a new background tab |
+| ⌘/Ctrl + Enter | Open in a new background tab |
 | Tab | Search the site you typed |
 | Esc | Clear, then close |
 
-Change Alt+K in Chrome at `chrome://extensions/shortcuts`.
+<Callout title="Change the shortcut">
+Alt+K is a suggestion. To change it, open `chrome://extensions/shortcuts` in Chrome and set the shortcut for **Search tabs, Smartmarks, tasks and the web**.
+</Callout>
+
+## Signed out?
+
+You can still search tabs, bookmarks, history and downloads, get quick answers and search the web with Alt+K. Sign in to search your Smartmarks, tasks and events.

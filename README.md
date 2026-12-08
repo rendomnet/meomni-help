@@ -53,6 +53,18 @@ pnpm run deploy     # build and deploy by hand, only if Cloudflare's build is do
 
 Files: `articles/` holds the articles, the home page (`index.mdx`) and the sidebar order (`meta.json`); `lib/brand.ts` holds Meomni's name, logo and address, and `app/global.css` its colour (under "Brand"); `app/`, `components/` and the rest of `lib/` are product-neutral; `components/ui/` holds shadcn components, added with `pnpm dlx shadcn@latest add <name>`; `next.config.mjs` sets the static build and the `/help` base path; `wrangler.jsonc` is the Cloudflare Worker: it serves `dist/` and holds the `meomni.com/help*` route, so the route is deployed with the site. The `workers.dev` address is off, so the site has one address.
 
+## Screenshots
+
+Screenshots of Meomni are taken from the real extension with mock data, by the Kraken monorepo's screenshot tool, in both themes:
+
+```bash
+cd <projects-root>/kraken/tauri
+pnpm screenshots meomni /tasks --surface panel --theme light --scale 2 --out ../../meomni/documentation/public/screens/tasks-light.png
+pnpm screenshots meomni /tasks --surface panel --theme dark --scale 2 --out ../../meomni/documentation/public/screens/tasks-dark.png
+```
+
+Each image is a pair in `public/screens/`, `<name>-light.png` and `<name>-dark.png`. An article shows it with `<Screenshot name="tasks" panel alt="…" />`: the light image in the light theme, the dark one in the dark theme; `panel` draws a side panel screen at its own width. The mock data lives in `scripts/screenshots/mocks/meomni/` in Kraken; add to it when a screen looks empty.
+
 ## Publishing Setup
 
 Done from the command line (`gh`, `wrangler`), 2026-12-06:

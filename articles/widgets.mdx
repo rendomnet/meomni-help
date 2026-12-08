@@ -1,71 +1,70 @@
 ---
 title: Widgets
-description: "Clock, weather, calendar, news and more on your new tab."
+description: "Clock, weather, calendar, focus, news and more on your new tab, and how to add, arrange and set them up."
 icon: LayoutGrid
 ---
 
-{/* Draft, 2026-12-06: written from apps/meomni in the Kraken monorepo. */}
+Widgets are the small tiles on your new tab. On **Modern** they stand in a row above your days; on **Classic** and **Minimal** they sit around the centre of the screen.
 
-Widgets are the small tiles on Home. Modern shows them in a row above your days; Classic and Minimal place them around the centre of the screen.
+## Add, remove and reorder
 
-## Add, remove and reorder widgets
+<Tabs items={['Modern', 'Classic and Minimal']}>
+<Tab value="Modern">
+Click **Customize widgets** above the widget row.
+</Tab>
+<Tab value="Classic and Minimal">
+Open **Settings › Layout options** and click **Edit widgets** beside the place you want to change.
+</Tab>
+</Tabs>
 
-Click **Customize widgets** over the widget row, or open Customize layout and choose **Edit widgets** for a place. Add or remove widgets and drag them into order, then save.
+Then add widgets with **Add**, remove them with **×**, and drag the handles to reorder them. **Save Changes** keeps what you did; **Cancel** drops it.
 
-Point at a widget and click its settings button to change how it looks.
+<Screenshot name="widgets-customize" alt="The Customize widgets panel: six active widgets with handles and remove buttons, and the available widgets with Add buttons" />
 
-## Clock
+**To change how a widget looks**, point at it and click its settings button. Not every widget has settings.
 
-Analogue, digital or binary, with or without hour marks, in the size you like. Choose a 12- or 24-hour clock.
+A widget with nothing to show, such as Gmail with no unread mail, hides itself until it does.
 
-## Date
+## Shown on Modern from the start
 
-The day and month over the weekday. Turn each part on or off and set its size.
+### Clock
 
-## Calendar
+**Analogue**, **digital** or **binary**. In its settings choose the clock type, **Show hour marks**, the size of each kind of clock, **Show clock container** (a translucent frame), **Accent colour** and **Show widget caption**. Whether it shows 12 or 24 hours follows **Settings › Date & time**.
 
-This month at a glance. Click a day to open it in Calendar.
+### Calendar
 
-## Weather
+This month at a glance. Click a day to open it in [Calendar](/calendar).
 
-Now and the next hours for one place. Click it for the full forecast. Change the place on the Weather screen.
+### Weather
 
-## Focus
+Now and the coming hours for one place. Click it for the full forecast. The place is the one chosen on the [Weather](/weather) screen.
 
-Start a focus session from your new tab.
+### Focus
 
-## Player
+A [focus timer](/focus) you can start without leaving the new tab.
 
-Radio and music. The same player shows in the bottom bar.
+### Player
 
-## News
+The [radio](/radio) once something has played: what is on and play or pause.
 
-The latest headlines from your news feeds.
+### News
 
-## Notes
+The latest stories from your [News](/news) channel.
 
-Your latest note. Click it to open it.
+## Add from Customize widgets
 
-## Gmail
+| Widget | Shows |
+| --- | --- |
+| **Date** | The day and month over the weekday; turn each on or off and set its size. |
+| **Next meeting** | Your next important event or call, with **Join** when it has a meeting link. |
+| **Events** | What is left of today. |
+| **Notes** | Your latest [note](/notes). Click it to open it. |
+| **Gmail** | Your newest unread email, when you are signed in to Gmail in Chrome. Opens in Gmail. |
+| **Quotes** | The quote of the day. |
+| **Horoscope** | Today's reading for your sign. Needs [Meomni Plus](/plus) and your birthday in **Settings › Assistant**. |
+| **Week** | This week, with a dot per event and a ring per task due. |
+| **Task list** | Your open task list. |
 
-Your newest unread email, from the Gmail account signed in to the browser. It hides when there is nothing unread.
-
-## Quotes
-
-A famous quote for the day.
-
-## Horoscope
-
-Today's horoscope for your sign. Needs Plus and your birthday.
-
-## Next meeting
-
-Your next important event or call, with **Join** when it has a meeting link.
-
-## More widgets
-
-- **Events**: what is left of today.
-- **Week**: the week with a mark for each event and task (Classic).
-- **Task list**: your open task list (Classic).
-
-Widgets with nothing to show hide themselves.
+<Callout type="idea" title="Gmail without connecting">
+The Gmail widget and the unread count in the bottom bar read the Gmail you are already signed in to in Chrome. You do not need to connect Gmail to Meomni.
+</Callout>

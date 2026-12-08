@@ -1,31 +1,66 @@
 ---
 title: Calendar
-description: "See your days and add, change and delete events in your Google and Outlook calendars."
+description: "See your days, add, change and delete events in Google Calendar and Outlook, and keep up with movie and game releases."
 icon: CalendarDays
 ---
 
-{/* Draft, 2026-12-06: written from apps/meomni in the Kraken monorepo. */}
+Calendar shows your days: your events, the tasks that are due and new movie and game releases. Open it from the rail in the side panel. On the new tab, your days also run across the [Modern](/home) layout, and the calendar icon in the top left corner opens the whole year.
 
-Calendar shows your days: your events, tasks that are due, and new movie and game releases. Open it from the side panel's rail, or from the calendar icon in the top left corner of your new tab for the whole year.
+<Tabs items={['Wide window', 'Side panel']}>
+<Tab value="Wide window">
+<Screenshot name="calendar" alt="Calendar in a wide window: the month and your calendars on the left, today's events and game releases on the right, the day strip below" />
+</Tab>
+<Tab value="Side panel">
+<Screenshot name="calendar-panel" panel alt="Calendar in the side panel" />
+</Tab>
+</Tabs>
 
 ## Connect a calendar
 
-Connect Google Calendar or Outlook in **Settings › Connected accounts**. See [Accounts and connections](/accounts). Without one, Calendar still shows Meomni's releases.
+Connect <Brand name="google-calendar">Google Calendar</Brand> or <Brand name="microsoft-calendar">Outlook</Brand> in **Settings › Connected accounts**. See [Connected accounts](/connections). Until you do, Calendar shows Meomni's movie and game releases, and its side list offers the services to connect.
+
+## Move between days
+
+- Use the **day strip** at the top to pick a day; **Today** brings you back.
+- **Agenda** lists your coming days one after another.
+- **Year** shows all twelve months at once. Use the arrows to change year and click a day to open it.
+- **Refresh calendars** loads the latest events now.
+
+<Screenshot name="calendar-year" alt="The Year view: all twelve months, today marked" />
 
 ## Add an event
 
-Click **New event** at the top of Calendar. Give it a title, a calendar, a day and a time. Add a place, guests or a description if you need them; **More** holds repeat and a reminder. On Google you can add a Meet link.
+<Steps>
+<Step>
+Click **New event** at the top of Calendar. It opens on the day you are looking at.
+</Step>
+<Step>
+Add a title, then pick the **Calendar**, the **Day** and the **Time**. Turn on **All day** for an event without a time.
+</Step>
+<Step>
+If you need them, add a **Location**, **Guests** by email and a **Description**. **Repeat** (daily, weekly, monthly or yearly) and a **Reminder** are under **More**. On Google you can add a **Video call** with a Meet link.
+</Step>
+<Step>
+Click **Create**.
+</Step>
+</Steps>
 
-On the new tab, the day you picked shows beside the form, so you see what the new event overlaps.
+If the end time is earlier than the start, the event ends the next day. For a trip over several days, change its end day.
+
+On the new tab the day you picked appears beside the form, with your other events, so you see at once what the new event overlaps.
 
 ## Change or delete an event
 
-Click an event to open it, change what you need and save. Delete is in the same place. Events in calendars you can only read open in the service instead.
+Click an event to open it, change what you need and save. **Delete** is in the same form; Meomni asks once more.
+
+If you go back with unsaved changes, Meomni asks before discarding them.
+
+Events in calendars you can only read, such as a colleague's shared calendar, open in Google Calendar or Outlook instead.
 
 ## Choose which calendars show
 
-Open **Settings › Calendars**. Each account lists its calendars with their colours; turn off the ones you do not want to see.
+Open **Settings › Calendars**, or click **Calendar settings** at the top of Calendar. Each account lists its calendars; turn off the ones you do not want to see.
 
-## Agenda and year
+## Movie and game releases
 
-Calendar opens as an agenda of your days. Switch to **Year** to see all twelve months at once, with a dot on days that have events. Click a day to open it.
+Calendar includes upcoming movie and game releases, shown with their posters. Click one to read about it, then **Add to calendar** to put it in your own calendar, or **Save to watchlist**.

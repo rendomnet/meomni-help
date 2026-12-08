@@ -1,44 +1,87 @@
 ---
-title: Home
-description: "Your new tab: widgets, your days, your tasks and search, laid out your way."
+title: Home (your new tab)
+description: "Meomni's new tab: four layouts, your favorites bar, the bottom bar and how to make it yours."
 icon: House
 ---
 
-{/* Draft, 2026-12-06: written from apps/meomni in the Kraken monorepo. */}
+Every new tab opens Meomni's **Home**: your favorite sites and Omnisearch at the top, the layout you chose in the middle, and a bottom bar with the weather, a headline and what is playing. All of it sits on a [wallpaper](/wallpaper) you pick.
 
-Home is what you see when you open a new tab. At the top are your favorites and the search box, in the middle the layout you chose, and at the bottom a bar with the weather, a news headline, the radio and your unread Gmail.
+<Screenshot name="home" alt="Meomni's new tab in the Modern layout: favorites, search, widgets, a timeline of days and the task board" />
 
-## Layouts
+## Choose a layout
 
-Choose a layout from **Customize layout** in the new tab's top right corner, or in **Settings › Layout**.
+Click **Customize layout** in the top right corner of the new tab and open the **Layout** tab, or go to **Settings › Layout**.
 
-### Modern
+<Tabs items={['Modern', 'Classic', 'Speed dial', 'Minimal']}>
+<Tab value="Modern">
+**Widgets, a timeline of days and your tasks.** A row of [widgets](/widgets) stands on a timeline of your coming days, with each day's events and due tasks. Your task board hangs underneath.
 
-A row of widgets, a timeline of your days with events and due tasks, and your task board under it.
+Adjust it under **Customize layout › More settings**: column width and gap, how many days the timeline shows, and how tall each day is.
+</Tab>
+<Tab value="Classic">
+**A big clock, the week and your tasks.** The clock and date sit to the left of the centre line; the week and your task list start on the right. Each day of the week shows a dot per event and a ring per task due. Click a day to open it in Calendar.
 
-### Classic
+<Screenshot name="home-classic" alt="The Classic layout: a big clock, the week and your tasks" />
+</Tab>
+<Tab value="Speed dial">
+**Your favorites as a grid of sites.** Each site is a large tile, with a Smartmark's picture when it has one. Set **Columns** (2 to 5) and **Rows** (1 to 4) in **Settings › Layout options**, and turn on **Folder content** to show the first sites inside a folder on its tile.
 
-A big clock and the date on the left, the week and your task list on the right, meeting in the middle of the screen.
+<Screenshot name="home-speed-dial" alt="The Speed dial layout: your favorite sites as large tiles" />
+</Tab>
+<Tab value="Minimal">
+**The clock, the date and the week, centred.** Nothing else, for a calm tab.
 
-### Speed Dial
+<Screenshot name="home-minimal" alt="The Minimal layout: the clock, the date and the week" />
+</Tab>
+</Tabs>
 
-Your favorite sites as a grid of tiles, with the clock, the date and the weather above it. Set the number of columns and rows in **Layout options**.
+## The Customize layout panel
 
-### Minimal
+The button in the top right corner opens one panel with four tabs:
 
-The clock, the date and the week, centred.
+<Screenshot name="home-customize" alt="The Customize layout panel open on the Layout tab, with the four layouts" />
 
-## Presets
+- **Layout**: the four layouts above.
+- **Wallpaper**: a colour, a photo, your own image or a live scene. See [Wallpaper](/wallpaper).
+- **Presets**: a complete look in one click. See [Appearance](/appearance).
+- **More settings**: the options of the layout you use, its widgets and the bottom bar.
 
-A preset changes the whole look in one click: colours, font, layout and wallpaper. Pick one on the **Presets** tab of Customize layout or in **Settings › Presets**: Timeline, Speed Dial, Cyberpunk, Space, Plus, Digital, Matrix, Commander, Clock or Balanced.
+Changes show at once, so you can try things and see the result behind the panel.
 
-After you change something, the preset shows **Customized**. **Reset to preset** brings it back.
+## Widgets
 
-## Customize the layout
+On Modern, click **Customize widgets** above the widget row. On Classic and Minimal, open **Settings › Layout options** and click **Edit widgets** beside the place you want to change. See [Widgets](/widgets).
 
-- **Widgets**: add, remove and reorder them. See [Widgets](/widgets).
-- **Wallpaper**: a colour, a photo or a moving scene. See [Wallpaper](/wallpaper).
-- **Favorites bar**: right-click a site or folder to edit, move or delete it, and add folders as tabs.
-- **Bottom bar**: turn the weather, news, player and mail on or off.
+## The favorites bar
 
-Your layout follows your account, so it looks the same on every computer you sign in on.
+The bar at the top shows your browser's bookmarks bar, so the sites you already saved are right there. Click a folder to open it in place; **Back** returns.
+
+- **Tabs**: beside the bookmarks bar you can add other bookmark folders as tabs with **Add tab**. **Frequent** is a tab of the sites you visit most.
+- **Right-click a site** to **Edit**, **Move to** or **Delete** it. Right-click a site in Frequent to **Hide** it.
+- **Right-click a tab** to **Edit** or **Remove tab**. Drag tabs to reorder them.
+
+The **Favorites settings** button beside the tabs sets the bar's **Size**, how many items it shows, its tabs, whether **Frequent** shows, and **Tab titles**. Sites you hid from Frequent are listed there to bring back.
+
+Sites open in the same tab. Hold **⌘** (Mac) or **Ctrl** (Windows) to open one in a new tab behind.
+
+## The year at a glance
+
+The calendar icon in the top left corner opens Calendar on the whole year: twelve months, today marked, each month with its season's icon.
+
+## The bottom bar
+
+From left to right: the **weather** where you are, the newest **News** headline, the **radio** once something has played, and your unread **Gmail** count when you are signed in to Gmail in Chrome. Turn each part on or off under **Customize layout › More settings › Bottom bar**.
+
+## Your assistant
+
+A small character may wait in the bottom corner with a short briefing on your day: tasks, events, weather and news. Click **Okay** to dismiss it; the handle on the right edge brings it back. See [Assistant, chime and quiet hours](/assistant).
+
+<Screenshot name="assistant-briefing" alt="The assistant's morning briefing on the new tab: weather, news and today's tasks" />
+
+## Your account
+
+The account menu in the top right corner names your account and plan and leads to **Settings** and **Sign out**.
+
+<Callout type="success" title="The same everywhere">
+Your layout, widgets and wallpaper are saved to your Meomni account, so every computer you sign in on shows the same Home.
+</Callout>

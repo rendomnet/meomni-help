@@ -1,42 +1,78 @@
 ---
 title: Tasks
-description: "Your tasks from Meomni, Google, Todoist, TickTick and Microsoft in one place."
+description: "Your to-do lists from Meomni, Google Tasks, Microsoft To Do, Todoist or TickTick, with subtasks, stars and the Today, Upcoming and Important views."
 icon: ListTodo
 ---
 
-{/* Draft, 2026-12-06: written from apps/meomni in the Kraken monorepo. */}
+Tasks shows your to-do lists in the side panel and on your new tab. Use Meomni's own lists, or keep the service you already use: Meomni reads and changes your tasks there directly.
 
-Tasks shows your to-do lists, from Meomni itself or from the service you already use. Open it from the side panel's rail or from the task board on your new tab.
+<Tabs items={['Wide window', 'Side panel']}>
+<Tab value="Wide window">
+<Screenshot name="tasks" alt="The task board in a wide window: Today, Upcoming and Important, your lists, and the Launch list as a board of three sections: To do, In progress and Review" />
+</Tab>
+<Tab value="Side panel">
+<Screenshot name="tasks-panel" panel alt="Tasks in the side panel" />
+</Tab>
+</Tabs>
 
-## Connect a task service
+## Choose where your tasks come from
 
-Meomni has its own task lists, ready when you sign in. To use another service, connect it in **Settings › Connected accounts**: Google Tasks, Microsoft To Do, Todoist or TickTick. See [Accounts and connections](/accounts).
+Meomni has its own task lists, ready the moment you sign in. To use another service, connect it in **Settings › Connected accounts**: <Brand name="google-tasks">Google Tasks</Brand>, <Brand name="microsoft-todo">Microsoft To Do</Brand>, <Brand name="todoist">Todoist</Brand> or <Brand name="ticktick">TickTick</Brand>. See [Connected accounts](/connections).
 
-With more than one, pick the one Tasks shows at the top of its side list or in **Settings › Tasks**.
+Tasks shows one account at a time. Switch account at the top of the Tasks side list, or in **Settings › Tasks › Task account**.
 
-## Add and edit tasks
+## Add a task
 
-- Click **Add task** at the top of a section, type and press Enter. The field stays open for the next one; Esc closes it.
-- Click a task to open it: change its title, notes, due date and importance.
-- Tick the circle to complete it. Completed tasks are hidden unless you show them in **Settings › Tasks**.
-- Drag tasks to reorder them or move them to another section.
+- Click **Add task** at the top of a section, type and press **Enter**. The field stays open for the next task; **Esc** closes it.
+- Or click **New task** in the side list to open the full task form.
+- From anywhere in Chrome, press **Alt+K** and type **task** followed by the task, such as *task call the dentist*. See [Omnisearch](/omnisearch).
 
-Use the list name above the sections to switch lists or create a new one.
+New tasks appear at the top of their section.
 
-## Subtasks and importance
+## Edit and complete
 
-Open a task and add subtasks on its **Subtasks** tab. Subtasks nest under their task, with a count that folds them away.
+Click a task to open it. Change its title, description, due date and list, star it, and add subtasks.
 
-The star marks a task as important.
+- **Tick the circle** to complete a task. Click **Reopen** to bring it back.
+- **The star** marks a task as important.
+- **Drag** tasks to reorder them, or onto another section to move them.
+- A task whose title is a web address shows it as a link; click the link to open the page.
+
+### Subtasks
+
+Open a task and type under **Subtasks**, then press Enter. Subtasks sit under their task with a count; click the count to show or hide them.
+
+### Focus on a task
+
+In the task form, **Focus** starts a [focus session](/focus) for that task and shows how much time you have spent on it so far.
+
+## Lists and sections
+
+The side list shows your **Lists**, each with its count of open tasks.
+
+- **+** beside Lists creates a list. Right-click a list, or use its **⋯**, to **Rename** or **Delete** it.
+- The refresh button beside Lists syncs now. Meomni also syncs on its own.
+
+In Meomni and Todoist lists you can group tasks into **sections**: **Add section** adds one after the last, and a section's **⋯** renames or deletes it. Click the arrow beside a section's name to fold it.
 
 ## Today, Upcoming and Important
 
-The side list has three views across all your lists:
+Three views at the top of the side list gather tasks from all your lists:
 
-- **Today**: what is due today, and overdue tasks in their own column.
-- **Upcoming**: what is due next.
-- **Important**: every starred task.
+<Screenshot name="tasks-today" alt="The Today view: tasks due today from every list" />
+
+- **Today**: tasks due today, with **Overdue** in its own column when there are any.
+- **Upcoming**: the next seven days, one column per day.
+- **Important**: every starred task, grouped by list.
+
+Each task in a view names its list. Adding a task in a view gives it that view's day or star.
 
 ## The task board
 
-On a wide screen, and on your new tab, sections sit side by side as columns. With Meomni or Todoist lists, add sections with **Add section**, rename or delete them from a section's ⋯ menu, and drag them into order. Other services keep their tasks in one column.
+In a wide window, and on your new tab, sections sit side by side as columns of cards, like a board. In the narrow side panel they stack.
+
+## Settings › Tasks
+
+- **Task account**: the account Tasks shows.
+- **Show completed tasks**: keep completed tasks in the list, struck through.
+- **Show checkboxes on hover**: hide the circles until you point at a task, for a calmer list.
